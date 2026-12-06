@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Question For Ling-ling ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <section class="entry-gate" id="entryGate">
+    <div class="pill">A little surprise for you ♥</div>
+    <h1>Our Little Secret</h1>
+    <p class="subtitle">Enter the special code to unlock your surprise.</p>
+    <form id="entryForm">
+      <label class="entry-label" for="entryCode">Secret code</label>
+      <input id="entryCode" class="entry-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" required>
+      <button class="entry-submit" type="submit">Unlock My Surprise ♥</button>
+      <p class="entry-error" id="entryError" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <main class="card-container" id="pageContent" hidden>
+    <div class="music-controls" style="margin-bottom: 16px;">
+      <button type="button" class="music-toggle" id="musicToggle" aria-pressed="false">Play background music ♫</button>
+      <audio id="backgroundMusic" src="assets/Janel%20Nel%20-%20Untitled%20-%201796313048879%202026-12-03%2023_50.m4a" loop preload="auto"></audio>
+    </div>
+
+    <section class="step active" id="stepAsk">
+      <div class="pill">For Carla Jane (Ling-ling) ♥</div>
+      <h1>Hey Darling, Can We Hang Out?</h1>
+      <p class="subtitle">I was thinking we could spend a little quality time together soon. Pick what sounds fun to you:</p>
+
+      <div class="options-grid" id="activityGrid">
+        <button type="button" class="choice-card selected" data-value="Night walk at the night market">
+          <span class="emoji">🌙</span>
+          <strong>Night Market Walk</strong>
+          <small>Lights, street food &amp; long talks</small>
+        </button>
+        <button type="button" class="choice-card" data-value="Eating ice cream together">
+          <span class="emoji">🍦</span>
+          <strong>Eat Ice Cream</strong>
+          <small>Sweet scoops &amp; silly laughs</small>
+        </button>
+        <button type="button" class="choice-card" data-value="Going hiking together">
+          <span class="emoji">🥾</span>
+          <strong>Go Hiking</strong>
+          <small>Fresh air &amp; beautiful views</small>
+        </button>
+      </div>
+
+      <div class="summary-ticket home-ticket" id="homeTicket" aria-live="polite">
+        <h3 class="gold-ticket-heading">✦ Your Golden Ticket ✦</h3>
+        <div><span>Who:</span> <strong>Janel &amp; Ling-ling</strong></div>
+        <div><span>Activity:</span> <strong id="homeTicketActivity">Night walk at the night market</strong></div>
+        <div><span>When:</span> <strong id="homeTicketDate">Choose after saying yes</strong></div>
+        <div><span>Time:</span> <strong id="homeTicketTime">Choose a time</strong></div>
+      </div>
+
+      <p class="question-prompt">So... will you spend some time with Janel?</p>
+      <p class="tease-text" id="teaseText">Choose wisely, Ling-ling 😊</p>
+
+      <div class="arena" id="arena">
+        <button type="button" class="btn-yes" id="yesBtn">Yes! ♥</button>
+        <button type="button" class="btn-no" id="noBtn">No</button>
+      </div>
+    </section>
+
+    <section class="step" id="stepCalendar">
+      <div class="pill">YAY!! She Said Yes! 🎉</div>
+      <h2>Pick Our Hangout Date</h2>
+      <p class="subtitle">Choose a day and time that works best for you after church or classes, darling:</p>
+
+      <div class="calendar-box">
+        <div class="cal-header">
+          <button type="button" class="cal-nav" id="prevMonth">‹</button>
+          <h3 id="monthYearLabel"></h3>
+          <button type="button" class="cal-nav" id="nextMonth">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+
+      <div class="time-picker-row">
+        <label for="timeSelect">Preferred Time:</label>
+        <select id="timeSelect">
+          <option value="" disabled selected>Choose a date first</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-confirm" id="confirmDateBtn" disabled>Lock In Our Date ♥</button>
+      <button type="button" class="btn-back" id="backToActivitiesBtn">← Back to activities</button>
+    </section>
+
+    <section class="step" id="stepFinal">
+      <div class="bounce-emoji">🥰🍦🥾</div>
+      <div class="pill">Golden Ticket Unlocked ✨</div>
+      <h2>It's a Date, Darling!</h2>
+      <p class="funny-msg">
+        Haha nice try clicking "No" earlier—even my mouse cursor knew we were meant to hang out! 😂♥
+        Thank you for saying yes, Ling-ling! Stay healthy, seek God first, and get ready for the best time ever.
+      </p>
+
+      <div class="summary-ticket" id="finalTicket">
+        <h3 class="gold-ticket-heading">✦ Golden Hangout Ticket ✦</h3>
+        <div><span>Who:</span> <strong>Janel &amp; Ling-ling</strong></div>
+        <div><span>Activity:</span> <strong id="finalActivity"></strong></div>
+        <div><span>When:</span> <strong id="finalDate"></strong></div>
+        <div><span>Time:</span> <strong id="finalTime"></strong></div>
+        <div id="finalCommentRow" hidden><span>Her note:</span><strong id="finalComment"></strong></div>
+      </div>
+
+      <form class="comment-form" id="commentForm">
+        <label for="commentInput">Leave a little comment for me 💌</label>
+        <textarea id="commentInput" maxlength="300" rows="3" placeholder="Write something sweet..."></textarea>
+        <button type="submit" class="btn-confirm">Add comment to ticket ♥</button>
+        <p class="comment-status" id="commentStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="screenshot-tip">Screenshot this and send it to Janel so it's official! 📸♥</p>
+      <button type="button" class="btn-back" id="backToCalendarBtn">← Change date &amp; time</button>
+      <button type="button" class="btn-restart" id="restartBtn">Replay For Fun ↺</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
